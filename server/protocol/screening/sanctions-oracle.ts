@@ -152,3 +152,103 @@ export function sanctionsOracleFor(
   if (!value || !isAddress(value, { strict: false }) || /^0x0{40}$/i.test(value)) return null;
   return sanctionsOracleProvider({ chainId, oracle: value as Hex, client });
 }
+
+/**
+ * Opt-in HTTPS sanctions ScreeningProvider replacing the legacy Chainalysis on-chain oracle
+ * (Chainalysis stopped updating its public sanctions oracles in March 2026).
+ * Compatible with GET {base}/v1/check/{address}?only=sanctions (e.g. https://eaglevirtual.com).
+ * Fails closed on non-200 HTTP, aborts, sanctions.complete !== true, or unrecognized status.
+ */
+export function sanctionsApiProvider(input: {
+  chainId: number;
+  apiBaseUrl?: string;
+  apiKey?: string;
+  fetchImpl?: typeof fetch;
+  now?: () => number;
+  sleep?: (ms: number) => Promise<void>;
+}): ScreeningProvider {
+  const raw = (input.apiBaseUrl ?? 'https://eaglevirtual.com').trim();
+  let parsedBase: URL;
+  try {
+    parsedBase = new URL(raw);
+  } catch {
+    throw new Error('sanctionsApiProvider apiBaseUrl must be a valid https:// URL');
+  }
+  if (parsedBase.protocol !== 'https:' || parsedBase.username || parsedBase.password) {
+    throw new Error('sanctionsApiProvider apiBaseUrl must use an https:// origin without credentials');
+  }
+  const baseOrigin = parsedBase.origin;
+  const basePath = parsedBase.pathname.replace(/\/+$/, '');
+  const apiKey = input.apiKey?.trim() || undefined;
+  const fetchImpl = input.fetchImpl ?? fetch;
+  const now = input.now ?? Date.now;
+  const wait = input.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  const cache = new Map<string, { listed: boolean; at: number }>();
+
+  return {
+    ref: `sanctions-api:${input.chainId}:${parsedBase.hostname.toLowerCase()}`,
+    supports: (chainId) => chainId === input.chainId,
+    async check({ chainId, addresses, signal }): Promise<ScreeningProviderAnswer> {
+      if (chainId !== input.chainId) throw new Error('unsupported chain');
+      const answers = new Map<string, { listed: boolean; at: number }>();
+      for (const address of addresses) {
+        const hit = cache.get(address.toLowerCase());
+        if (hit && now() - hit.at < ORACLE_CACHE_MS) answers.set(address, hit);
+      }
+      const missing = addresses.filter((address) => !answers.has(address));
+      if (missing.length) {
+        const at = now();
+        const headers: Record<string, string> = { accept: 'application/json' };
+        if (apiKey) headers.authorization = `Bearer ${apiKey}`;
+        const results = await Promise.all(
+          missing.map((address) =>
+            readWithRetry(
+              async () => {
+                const endpoint = new URL(baseOrigin);
+                endpoint.pathname = `${basePath}/v1/check/${encodeURIComponent(getAddress(address))}`;
+                endpoint.searchParams.set('only', 'sanctions');
+                const res = await fetchImpl(endpoint.toString(), {
+                  method: 'GET',
+                  headers,
+                  signal,
+                });
+                if (!res.ok) throw new Error(`sanctions API HTTP ${res.status}`);
+                const body = (await res.json()) as {
+                  sanctions?: { complete?: unknown; status?: unknown };
+                };
+                if (body?.sanctions?.complete !== true) {
+                  throw new Error('sanctions API coverage incomplete');
+                }
+                if (body.sanctions.status === 'SANCTIONED') return true;
+                if (
+                  body.sanctions.status === 'NONE' ||
+                  body.sanctions.status === 'UNSANCTIONED'
+                ) {
+                  return false;
+                }
+                throw new Error('sanctions API unrecognized status');
+              },
+              signal,
+              wait,
+            ),
+          ),
+        );
+        if (signal.aborted) throw new Error('aborted');
+        if (cache.size + missing.length > ORACLE_CACHE_MAX) cache.clear();
+        missing.forEach((address, index) => {
+          const answer = { listed: results[index]!, at };
+          cache.set(address.toLowerCase(), answer);
+          answers.set(address, answer);
+        });
+      }
+      const listed: Record<string, unknown> = {};
+      let observedAt = now();
+      for (const address of addresses) {
+        const hit = answers.get(address)!;
+        listed[address] = hit.listed;
+        observedAt = Math.min(observedAt, hit.at);
+      }
+      return { listed, observedAt };
+    },
+  };
+}
