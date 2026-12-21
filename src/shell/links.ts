@@ -176,7 +176,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 /** The footer's bottom line: no registration numbers here, only the name and city. */
-export const FOOTER_COPYRIGHT = '© 2026 La Cavina S.R.L. · Torino, Italy';
+export const FOOTER_COPYRIGHT = '© 2026 Central City Operations Ltd. · Panama City, Panama';
 
 /** Columns with at least one live link, each holding only its live links. */
 export function liveFooterColumns(columns = FOOTER_COLUMNS) {

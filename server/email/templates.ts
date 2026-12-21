@@ -11,7 +11,7 @@ export interface EmailText {
 
 /** The company line in every email footer (verbatim, approved). */
 export const COMPANY_LINE =
-  'Central City is operated within a holding structure. Parent company: La Cavina S.R.L., Torino (TO), Italy · Fiscal code and VAT no. 08302720019 · REA TO-961798 · Share capital €50,000.00.';
+  'Central City is operated within a holding structure by Central City Operations Ltd., Panama City, Panama.';
 
 function footer(line: string): string {
   return `--\n${COMPANY_LINE}\n${line}`;

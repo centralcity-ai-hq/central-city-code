@@ -18,7 +18,7 @@ export function Dpa() {
       <h2 id="parties">1. Parties and roles</h2>
       <p>
         The Customer is the controller. The processor is <strong>{COMPANY.name}</strong>,{' '}
-        {COMPANY.seat}, the parent company of the holding structure that operates Central City (“
+        {COMPANY.seat}, which operates Central City within a holding structure (“
         <strong>we</strong>”). Our Data Protection Officer is {DPO.name}, <Mail to={DPO.email} />.
       </p>
       <CompanyInformation heading={false} />

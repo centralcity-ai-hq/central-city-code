@@ -26,8 +26,8 @@ export function Privacy() {
 
       <h2 id="controller">1. Who we are</h2>
       <p>
-        The data controller is <strong>{COMPANY.name}</strong>, {COMPANY.seat}, the parent company
-        of the holding structure that operates the Service.
+        The data controller is <strong>{COMPANY.name}</strong>, {COMPANY.seat}, which operates the
+        Service within a holding structure.
       </p>
       <ul>
         <li>
