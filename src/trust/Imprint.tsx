@@ -1,18 +1,16 @@
 import { COMPANY, CompanyInformation, CONTACT_EMAIL, DPO, HELLO_EMAIL, Mail } from './common';
 
-/* /imprint: the legal notice (company information required for an Italian company's website). */
+/* /imprint: the legal notice (the company that operates the website). */
 export function Imprint() {
   return (
     <>
       <h2 id="operator">1. Operator</h2>
       <p>
         The website centralcity.ai and the services offered on it are operated within a holding
-        structure. The parent company is:
+        structure. The operating company is:
       </p>
       <p>
         <strong>{COMPANY.name}</strong>
-        <br />
-        {COMPANY.form}
         <br />
         {COMPANY.seat}
       </p>

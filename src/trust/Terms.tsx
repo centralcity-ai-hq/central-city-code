@@ -15,8 +15,8 @@ export function Terms() {
         These Terms of Service (the “<strong>Terms</strong>”) govern your access to and use of the
         website centralcity.ai and the services, APIs and Model Context Protocol (MCP) endpoints
         offered on it (together, the “<strong>Service</strong>”). The Service is provided by{' '}
-        {COMPANY.name}, {COMPANY.seat}, the parent company of the holding structure that operates
-        Central City (“<strong>Central City</strong>”, “<strong>we</strong>”, “<strong>us</strong>
+        {COMPANY.name}, {COMPANY.seat}, which operates Central City within a holding structure (“
+        <strong>Central City</strong>”, “<strong>we</strong>”, “<strong>us</strong>
         ”). {POSITIONING}
       </p>
       <p>

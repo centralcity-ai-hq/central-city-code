@@ -95,10 +95,10 @@ test('the footer mirrors the header groups, then Help & legal, in order', async 
     }
   }
   await expect(footer.locator('.cc-footer-legal')).toHaveText(
-    '© 2026 La Cavina S.R.L. · Torino, Italy',
+    '© 2026 Central City Operations Ltd. · Panama City, Panama',
   );
-  // No registration numbers or street address in the footer.
-  await expect(footer).not.toContainText(/08302720019|REA|Via Cavour|DAO/);
+  // No street address and no former company in the footer.
+  await expect(footer).not.toContainText(/Tower 2000|S\.R\.L\.|DAO/);
 });
 
 test('every footer link resolves: no 404, and anchors exist', async ({ page }) => {
