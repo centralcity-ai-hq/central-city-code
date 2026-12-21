@@ -85,7 +85,7 @@ test('policy pages carry their effective and last-updated dates', async ({ page 
   ]) {
     await page.goto(path);
     await expect(page.locator('.trust-status').first(), path).toHaveText(
-      'Effective date: 28 September 2026 · Last updated: 16 October 2026',
+      'Effective date: 28 September 2026 · Last updated: 21 December 2026',
     );
   }
 });
@@ -119,15 +119,17 @@ test('the company line is verbatim and low-key on terms, imprint, privacy and th
   await expect(page.getByRole('main')).toContainText('Our Data Protection Officer is Lauter Sonne');
   await page.goto('/terms');
   const law = page.locator('#law + ol');
-  await expect(law).toContainText('governed by Italian law');
-  await expect(law).toContainText('courts of Torino');
+  await expect(law).toContainText('governed by the laws of the Republic of Panama');
+  await expect(law).toContainText('courts of Panama City, Panama');
   await expect(law).toContainText('courts of the EU member state where you live');
   await expect(page.locator('#definitions + ul')).toContainText(
     '“Elric”: Central City’s AI assistant.',
   );
 });
 
-test('privacy covers the GDPR essentials and names the Garante', async ({ page }) => {
+test('privacy covers the GDPR essentials and names the supervisory authorities', async ({
+  page,
+}) => {
   await page.goto('/privacy');
   const main = page.getByRole('main');
   for (const text of [
@@ -154,9 +156,8 @@ test('privacy covers the GDPR essentials and names the Garante', async ({ page }
   await expect(main).toContainText('Resend, Inc. (United States): sending our emails');
   await expect(main).toContainText('RunPod: GPU hosting for the fallback AI model Elric uses.');
   await expect(main).toContainText('Anthropic, PBC (United States): the AI model Elric uses.');
-  await expect(
-    main.getByRole('link', { name: 'Garante per la protezione dei dati personali' }),
-  ).toHaveAttribute('href', 'https://www.garanteprivacy.it');
+  await expect(main).toContainText('data protection authority of the EU member state');
+  await expect(main).toContainText('Autoridad Nacional de Transparencia');
   await expect(main.getByRole('link', { name: 'privacy@centralcity.ai' }).first()).toHaveAttribute(
     'href',
     'mailto:privacy@centralcity.ai',
@@ -293,7 +294,7 @@ test('the legal pages cover the professional essentials', async ({ page }) => {
   await page.goto('/acceptable-use');
   const csam = page.locator('#csam ~ ol').first();
   await expect(csam).toContainText('remove it immediately and block access');
-  await expect(csam).toContainText('Centro Nazionale per il Contrasto alla Pedopornografia Online');
+  await expect(csam).toContainText('competent law enforcement authorities');
   await expect(csam).toContainText('NCMEC');
   await page.goto('/privacy');
   await expect(
