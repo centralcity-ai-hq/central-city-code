@@ -6,7 +6,7 @@ import { useState, type ReactNode } from 'react';
  */
 
 /** Shown as "Last updated" on every policy page. Change it whenever a policy text changes. */
-export const LAST_UPDATED = '16 October 2026';
+export const LAST_UPDATED = '21 December 2026';
 
 /** The date the policies took effect (go-live, 28 Sep 2026). */
 export const TRUST_EFFECTIVE_DATE = '28 September 2026';
@@ -28,19 +28,13 @@ export const CONTACT_EMAIL = 'contact@centralcity.ai';
 export const SUPPORT_ISSUES_URL = 'https://github.com/centralcity-ai-hq/protocol/issues';
 export const SECURITY_ADVISORY_URL =
   'https://github.com/centralcity-ai-hq/protocol/security/advisories/new';
-export const GARANTE_URL = 'https://www.garanteprivacy.it';
 
 /** The company (Central City is operated within a holding structure). */
 export const COMPANY = {
-  name: 'La Cavina S.R.L.',
-  form: 'società a responsabilità limitata (limited liability company)',
-  seat: 'Torino (TO), Italy',
-  fiscalCode: '08302720019',
-  vatNumber: '08302720019',
-  rea: 'TO-961798',
-  shareCapital: '€50,000.00',
+  name: 'Central City Operations Ltd.',
+  seat: 'Panama City, Panama',
   /** Shown only in the company block on /imprint. */
-  registeredOffice: 'Via Cavour 1, 10123 Torino (TO), Italy',
+  registeredOffice: 'Tower 2000, Blvd Pacifica, Oceania Business Plaza, Panama City, Panama',
 } as const;
 
 /** The Data Protection Officer (GDPR Art. 37(7): contact details must be published). */
@@ -121,9 +115,7 @@ export function CompanyInformation({
     <section className="trust-company" aria-label="Company information">
       {heading ? <h2>Company information</h2> : null}
       <p>
-        Central City is operated within a holding structure. Parent company: {COMPANY.name},{' '}
-        {COMPANY.seat} · Fiscal code and VAT no. {COMPANY.vatNumber} · REA {COMPANY.rea} · Share
-        capital {COMPANY.shareCapital}.
+        Central City is operated within a holding structure by {COMPANY.name}, {COMPANY.seat}.
       </p>
       {office ? <p>Registered office: {COMPANY.registeredOffice}</p> : null}
     </section>

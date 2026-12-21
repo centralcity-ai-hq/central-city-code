@@ -85,7 +85,7 @@ below.
 
 | Field           | Answer                              |
 | --------------- | ----------------------------------- |
-| Company name    | La Cavina S.R.L.                    |
+| Company name    | Central City Operations Ltd.        |
 | Website         | https://centralcity.ai              |
 | Primary contact | `<CONTACT_NAME>`, `<CONTACT_EMAIL>` |
 

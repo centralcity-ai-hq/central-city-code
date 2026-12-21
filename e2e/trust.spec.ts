@@ -19,7 +19,7 @@ const pages = [
   { path: '/terms', title: 'Terms of Service', text: '“as is” and “as available”' },
   { path: '/acceptable-use', title: 'Acceptable Use Policy', text: 'zero tolerance' },
   { path: '/dpa', title: 'Data Processing Addendum', text: 'Sub-processors' },
-  { path: '/imprint', title: 'Imprint', text: 'La Cavina S.R.L.' },
+  { path: '/imprint', title: 'Imprint', text: 'Central City Operations Ltd.' },
   {
     path: '/about',
     title: 'About Central City',
@@ -38,7 +38,7 @@ const OFFICIAL = new Set([
 
 /** The approved company line, verbatim. */
 const COMPANY_LINE =
-  'Central City is operated within a holding structure. Parent company: La Cavina S.R.L., Torino (TO), Italy · Fiscal code and VAT no. 08302720019 · REA TO-961798 · Share capital €50,000.00.';
+  'Central City is operated within a holding structure by Central City Operations Ltd., Panama City, Panama.';
 
 test('every trust and company page renders signed out in the public shell', async ({ page }) => {
   const errors: string[] = [];
@@ -61,7 +61,7 @@ test('every trust and company page renders signed out in the public shell', asyn
       /preview|pre-release|\bbeta\b|prototype|early access|small team|together with AI/i,
     );
     // The street address appears only in the company block on /imprint.
-    if (path !== '/imprint') await expect(main).not.toContainText('Via Cavour');
+    if (path !== '/imprint') await expect(main).not.toContainText('Tower 2000');
     await expect(page.getByRole('banner')).toBeVisible();
     await expect(page.getByRole('contentinfo')).toBeVisible();
     // Every mailto link is one of the five official addresses.
@@ -85,7 +85,7 @@ test('policy pages carry their effective and last-updated dates', async ({ page 
   ]) {
     await page.goto(path);
     await expect(page.locator('.trust-status').first(), path).toHaveText(
-      'Effective date: 28 September 2026 · Last updated: 16 October 2026',
+      'Effective date: 28 September 2026 · Last updated: 21 December 2026',
     );
   }
 });
@@ -102,32 +102,34 @@ test('the company line is verbatim and low-key on terms, imprint, privacy and th
   }
   for (const path of ['/', '/about', '/support', '/contact', '/status']) {
     await page.goto(path);
-    await expect(page.locator('body'), path).not.toContainText('08302720019');
+    await expect(page.locator('body'), path).not.toContainText('S.R.L.');
   }
   // The full registered office is only in the muted company block on /imprint.
   await page.goto('/imprint');
   await expect(page.locator('.trust-company p').nth(1)).toHaveText(
-    'Registered office: Via Cavour 1, 10123 Torino (TO), Italy',
+    'Registered office: Tower 2000, Blvd Pacifica, Oceania Business Plaza, Panama City, Panama',
   );
-  await expect(page.getByRole('main').locator('p', { hasText: 'Via Cavour' })).toHaveCount(1);
+  await expect(page.getByRole('main').locator('p', { hasText: 'Tower 2000' })).toHaveCount(1);
   await page.goto('/privacy');
   const controller = page.locator('#controller + p');
-  await expect(controller).toContainText('La Cavina S.R.L.');
-  await expect(controller).toContainText('Torino (TO), Italy');
+  await expect(controller).toContainText('Central City Operations Ltd.');
+  await expect(controller).toContainText('Panama City, Panama');
   await expect(page.getByRole('main')).toContainText('Data Protection Officer: Lauter Sonne');
   await page.goto('/dpa');
   await expect(page.getByRole('main')).toContainText('Our Data Protection Officer is Lauter Sonne');
   await page.goto('/terms');
   const law = page.locator('#law + ol');
-  await expect(law).toContainText('governed by Italian law');
-  await expect(law).toContainText('courts of Torino');
+  await expect(law).toContainText('governed by the laws of the Republic of Panama');
+  await expect(law).toContainText('courts of Panama City, Panama');
   await expect(law).toContainText('courts of the EU member state where you live');
   await expect(page.locator('#definitions + ul')).toContainText(
     '“Elric”: Central City’s AI assistant.',
   );
 });
 
-test('privacy covers the GDPR essentials and names the Garante', async ({ page }) => {
+test('privacy covers the GDPR essentials and names the supervisory authorities', async ({
+  page,
+}) => {
   await page.goto('/privacy');
   const main = page.getByRole('main');
   for (const text of [
@@ -154,9 +156,8 @@ test('privacy covers the GDPR essentials and names the Garante', async ({ page }
   await expect(main).toContainText('Resend, Inc. (United States): sending our emails');
   await expect(main).toContainText('RunPod: GPU hosting for the fallback AI model Elric uses.');
   await expect(main).toContainText('Anthropic, PBC (United States): the AI model Elric uses.');
-  await expect(
-    main.getByRole('link', { name: 'Garante per la protezione dei dati personali' }),
-  ).toHaveAttribute('href', 'https://www.garanteprivacy.it');
+  await expect(main).toContainText('data protection authority of the EU member state');
+  await expect(main).toContainText('Autoridad Nacional de Transparencia');
   await expect(main.getByRole('link', { name: 'privacy@centralcity.ai' }).first()).toHaveAttribute(
     'href',
     'mailto:privacy@centralcity.ai',
@@ -293,7 +294,7 @@ test('the legal pages cover the professional essentials', async ({ page }) => {
   await page.goto('/acceptable-use');
   const csam = page.locator('#csam ~ ol').first();
   await expect(csam).toContainText('remove it immediately and block access');
-  await expect(csam).toContainText('Centro Nazionale per il Contrasto alla Pedopornografia Online');
+  await expect(csam).toContainText('competent law enforcement authorities');
   await expect(csam).toContainText('NCMEC');
   await page.goto('/privacy');
   await expect(

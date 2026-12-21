@@ -15,8 +15,8 @@ export function Terms() {
         These Terms of Service (the “<strong>Terms</strong>”) govern your access to and use of the
         website centralcity.ai and the services, APIs and Model Context Protocol (MCP) endpoints
         offered on it (together, the “<strong>Service</strong>”). The Service is provided by{' '}
-        {COMPANY.name}, {COMPANY.seat}, the parent company of the holding structure that operates
-        Central City (“<strong>Central City</strong>”, “<strong>we</strong>”, “<strong>us</strong>
+        {COMPANY.name}, {COMPANY.seat}, which operates Central City within a holding structure (“
+        <strong>Central City</strong>”, “<strong>we</strong>”, “<strong>us</strong>
         ”). {POSITIONING}
       </p>
       <p>
@@ -220,8 +220,8 @@ export function Terms() {
         </li>
         <li>
           Nothing in these Terms excludes or limits liability for wilful misconduct or gross
-          negligence (article 1229 of the Italian Civil Code), for death or personal injury caused
-          by negligence, or any other liability that cannot be excluded or limited by law.
+          negligence, for death or personal injury caused by negligence, or any other liability that
+          cannot be excluded or limited by law.
         </li>
       </ol>
 
@@ -267,8 +267,8 @@ export function Terms() {
 
       <h2 id="law">17. Governing law and jurisdiction</h2>
       <ol>
-        <li>These Terms are governed by Italian law.</li>
-        <li>The courts of Torino, Italy, have exclusive jurisdiction over any dispute.</li>
+        <li>These Terms are governed by the laws of the Republic of Panama.</li>
+        <li>The courts of Panama City, Panama, have exclusive jurisdiction over any dispute.</li>
         <li>
           If you are a consumer resident in the European Union, you also benefit from the mandatory
           provisions of the law of your country of residence, and you may bring proceedings in, and
