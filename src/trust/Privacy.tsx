@@ -1,12 +1,4 @@
-import {
-  COMPANY,
-  CompanyInformation,
-  DPO,
-  External,
-  GARANTE_URL,
-  Mail,
-  PRIVACY_EMAIL,
-} from './common';
+import { COMPANY, CompanyInformation, DPO, Mail, PRIVACY_EMAIL } from './common';
 
 /*
  * /privacy: the privacy policy (GDPR Arts. 13 and 14). Every statement about what the Service
@@ -491,7 +483,7 @@ export function Privacy() {
             </tr>
             <tr>
               <td>Invoicing and tax records (if any)</td>
-              <td>10 years, as required by Italian law</td>
+              <td>As long as applicable accounting and tax law requires</td>
             </tr>
           </tbody>
         </table>
@@ -528,9 +520,10 @@ export function Privacy() {
         if that happens.
       </p>
       <p>
-        You also have the right to lodge a complaint with a supervisory authority: in Italy, the{' '}
-        <External href={GARANTE_URL}>Garante per la protezione dei dati personali</External>, or the
-        authority of the EU member state where you live or work.
+        You also have the right to lodge a complaint with a supervisory authority, in particular the
+        data protection authority of the EU member state where you live or work. In Panama, personal
+        data protection is supervised by the Autoridad Nacional de Transparencia y Acceso a la
+        Información (ANTAI).
       </p>
 
       <h2 id="security">9. Security</h2>

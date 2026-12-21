@@ -21,10 +21,8 @@ export function AcceptableUse() {
         <li>we remove it immediately and block access to it;</li>
         <li>we preserve the evidence as the law requires;</li>
         <li>
-          we report it to the competent authority: in Italy, the Polizia Postale e delle
-          Comunicazioni, Centro Nazionale per il Contrasto alla Pedopornografia Online (CNCPO), and,
-          where applicable, the CyberTipline of the National Center for Missing &amp; Exploited
-          Children (NCMEC);
+          we report it to the competent law enforcement authorities and, where applicable, the
+          CyberTipline of the National Center for Missing &amp; Exploited Children (NCMEC);
         </li>
         <li>we terminate the accounts and revoke the agents involved.</li>
       </ol>
